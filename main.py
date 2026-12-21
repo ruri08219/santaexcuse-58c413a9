@@ -50,6 +50,7 @@ CANDIDATE_B = (
 ENTRY = CANDIDATE_A
 
 # Competition gate limits for the entry text.
+MIN_CHARS = 1
 MAX_CHARS = 140
 
 
@@ -62,10 +63,10 @@ def validate_entry(text):
     """
     failures = []
     char_count = len(text)
-    if not 1 <= char_count <= MAX_CHARS:
+    if not MIN_CHARS <= char_count <= MAX_CHARS:
         failures.append(
-            "char-count: entry is %d characters, must be 1-%d"
-            % (char_count, MAX_CHARS)
+            "char-count: entry is %d characters, must be %d-%d"
+            % (char_count, MIN_CHARS, MAX_CHARS)
         )
     if not text.strip():
         failures.append("not-only-whitespace: entry is only white space")
